@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/build-kernel.yml']
 jobs:
   kernel:
-    runs-on: macos-15
+    runs-on: macos-13
     timeout-minutes: 120
     steps:
       - name: Select Xcode 15.4
@@ -39,7 +39,7 @@ jobs:
           for t in gum xcodes; do printf '#!/bin/sh\nexit 0\n' > bin/$t; chmod +x bin/$t; done
           export PATH="$PWD/bin:$PATH"
           cd dxb
-          MACOS_VERSION=13.5 KERNEL_CONFIG=DEVELOPMENT MACHINE_CONFIG=MT6781 ARCH_CONFIG=ARM64 bash build.sh 2>&1 | tee ../build.log | tail -50
+          set -o pipefail; MACOS_VERSION=13.5 KERNEL_CONFIG=DEVELOPMENT MACHINE_CONFIG=MT6781 ARCH_CONFIG=ARM64 bash build.sh 2>&1 | tee ../build.log | tail -50
       - name: Collect kernel
         if: always()
         run: |
