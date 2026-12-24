@@ -5,13 +5,15 @@ on:
     paths: ['.github/workflows/build-kernel.yml']
 jobs:
   kernel:
-    runs-on: macos-13
+    runs-on: macos-15
     timeout-minutes: 120
     steps:
       - name: Select Xcode 15.4
         run: |
           ls /Applications | grep -i xcode || true
-          sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode_15.2.app/Contents/Developer || true
+          for v in 15.4 15.3 15.2 15.1 15.0; do
+            if [ -d "/Applications/Xcode_$v.app" ]; then sudo xcode-select -s "/Applications/Xcode_$v.app/Contents/Developer"; break; fi
+          done
           xcodebuild -version
       - name: Clone Open Mapple kernel trees
         run: |
